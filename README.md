@@ -1,2 +1,2 @@
-# Comfort-Order-Client
-Comfort Order's Main Part
+# Comfort-Order-Admin
+Comfort Order's Addministration site
