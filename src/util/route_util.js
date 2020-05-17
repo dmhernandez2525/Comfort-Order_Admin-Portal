@@ -11,60 +11,54 @@ const AuthRoute = ({
   routeType,
   ...rest
 }) => (
-    <Query query={IS_LOGGED_IN}>
-      {({ data }) => {
-        // if the route type is "auth" then this route will only render if the
-        // user is not logged in - useful for authentication routes
-        // like login or register
-        if (routeType === "auth") {
-          return (
-            <Route
-              path={path}
-              exact={exact}
-              render={props =>
-                !data.isLoggedIn ? <Component {...props} /> : <Redirect to="/" />
-              }
-            />
-          );
-        } 
-        
-        else if (routeType === "Master") {
-          // otherwise this will be a protected route which will only
-          // render the component if the user is logged in
-          return (
-            <Route
-              {...rest}
-              render={props =>
-                (data.isLoggedIn && data.role === "Master") ? (
-                  <Component {...props} />
-                ) : (
-                    <Redirect to="/login" />
-                  )
-              }
-            />
-          );
-        }
-
-        else {
-          // otherwise this will be a protected route which will only
-          // render the component if the user is logged in
-          return (
-            <Route
-              {...rest}
-              render={props =>
-                data.isLoggedIn ? (
-                  <Component {...props} />
-                ) : (
-                    <Redirect to="/login" />
-                  )
-              }
-            />
-          );
-        }
-
-
-      }}
-    </Query>
-  );
+  <Query query={IS_LOGGED_IN}>
+    {({ data }) => {
+      // if the route type is "auth" then this route will only render if the
+      // user is not logged in - useful for authentication routes
+      // like login or register
+      if (routeType === "auth") {
+        return (
+          <Route
+            path={path}
+            exact={exact}
+            render={(props) =>
+              !data.isLoggedIn ? <Component {...props} /> : <Redirect to="/" />
+            }
+          />
+        );
+      } else if (routeType === "Master") {
+        // otherwise this will be a protected route which will only
+        // render the component if the user is logged in
+        return (
+          <Route
+            {...rest}
+            render={(props) =>
+              data.isLoggedIn && data.role === "Master" ? (
+                <Component {...props} />
+              ) : (
+                <Redirect to="/login" />
+              )
+            }
+          />
+        );
+      } else {
+        // otherwise this will be a protected route which will only
+        // render the component if the user is logged in
+        return (
+          <Route
+            {...rest}
+            render={(props) =>
+              data.isLoggedIn ? (
+                <Component {...props} />
+              ) : (
+                <Redirect to="/login" />
+              )
+            }
+          />
+        );
+      }
+    }}
+  </Query>
+);
 
 export default AuthRoute;
