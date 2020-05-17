@@ -23,7 +23,7 @@ let httpLink;
 if (process.env.NODE_ENV === "production") {
   httpLink = createHttpLink({
     // uri: "http://localhost:5000/graphql",
-    uri: "https://comfort-order.herokuapp.com/graphql",
+    uri: "https://comfort-order-api.herokuapp.com/graphql",
     headers: {
       // pass our token into the header of each request
       authorization: localStorage.getItem("auth-token"),
@@ -57,12 +57,13 @@ cache.writeData({
   data: {
     isLoggedIn: Boolean(token),
     role: "",
+    modalBool: false,
+    cartItems: [],
   },
 });
 
-// then if we do have a token we'll go through with our mutation
-if (token) {
-  client
+const user = async () => {
+  await client
     // use the VERIFY_USER mutation directly use the returned data to know if the returned
     // user is loggedIn
     .mutate({ mutation: VERIFY_USER, variables: { token } })
@@ -74,7 +75,7 @@ if (token) {
         },
       });
     });
-}
+};
 
 const Root = () => {
   return (
@@ -86,7 +87,14 @@ const Root = () => {
   );
 };
 
-ReactDOM.render(<Root />, document.getElementById("root"));
+const render = async () => {
+  // then if we do have a token we'll go through with our mutation
+  if (token) {
+    await user();
+  }
+  ReactDOM.render(<Root />, document.getElementById("root"));
+};
+render();
 
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.

@@ -41,6 +41,22 @@ const AuthRoute = ({
             }
           />
         );
+      } else if (routeType === "Home") {
+        debugger;
+        // otherwise this will be a protected route which will only
+        // render the component if the user is logged in
+        return (
+          <Route
+            {...rest}
+            render={(props) =>
+              data.isLoggedIn && data.role === "Master" ? (
+                <Redirect to="/Master" />
+              ) : (
+                <Redirect to="/login" />
+              )
+            }
+          />
+        );
       } else {
         // otherwise this will be a protected route which will only
         // render the component if the user is logged in
