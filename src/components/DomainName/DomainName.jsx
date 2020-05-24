@@ -9,7 +9,19 @@ const DomainName = () => {
 
   const handlecheckDomainNameCall = async () => {
     const isDomainAvalable = await checkDomainName(domainName);
-    await setMessage(isDomainAvalable.data.Availability);
+    await setMessage("Checking Now");
+
+    await new Promise((resolve, reject) => {
+      setTimeout(function () {
+        resolve("Success!"); // Yay! Everything went well!
+      }, 1000);
+    });
+
+    if (isDomainAvalable.data.code === "InvalidInput") {
+      await setMessage("Invalid Input");
+    } else {
+      await setMessage(isDomainAvalable.data.Availability);
+    }
   };
   return (
     <div className="domain">
@@ -17,7 +29,8 @@ const DomainName = () => {
         className={classnames({
           domain__message: true,
           domain__available: message === "AVAILABLE",
-          "domain__not-available": message === "UNAVAILABLE",
+          "domain__not-available":
+            message === "UNAVAILABLE" || message === "Invalid Input",
         })}
       >
         {message}
