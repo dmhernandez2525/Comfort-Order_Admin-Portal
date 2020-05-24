@@ -9,26 +9,29 @@ const DomainName = () => {
 
   const handlecheckDomainNameCall = async () => {
     const isDomainAvalable = await checkDomainName(domainName);
-    setMessage(isDomainAvalable.data.Availability);
+    await setMessage(isDomainAvalable.data.Availability);
   };
   return (
     <div className="domain">
-      <input
-        value={domainName}
-        onChange={(e) => setDomainName(e.target.value)}
-      />
       <p
         className={classnames({
           domain__message: true,
           domain__available: message === "AVAILABLE",
-          "domain__not-available": message === "NOTAVAILABLE",
+          "domain__not-available": message === "UNAVAILABLE",
         })}
       >
         {message}
       </p>
-      <button onClick={handlecheckDomainNameCall}>
-        Check If Domain Is Avalable
-      </button>
+
+      <div className="domain__form">
+        <input
+          value={domainName}
+          onChange={(e) => setDomainName(e.target.value)}
+        />
+        <button onClick={handlecheckDomainNameCall}>
+          Check If Domain Is Avalable
+        </button>
+      </div>
     </div>
   );
 };

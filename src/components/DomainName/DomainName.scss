@@ -1,11 +1,17 @@
 .domain {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
   width: 100vw;
+  height: 50px;
   margin-top: 50px;
   margin-bottom: 50px;
-
   &__message {
+  }
+  &__form {
+    height: 10px;
+    margin-top: 10px;
   }
   &__available {
     color: green;
