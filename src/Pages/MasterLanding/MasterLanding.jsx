@@ -5,6 +5,8 @@ import AllBusinessUsers from "../../components/MasterAccount/AllBusinessUsers/Al
 import CreateBusiness from "../../components/MasterAccount/CreateBusiness";
 import MasterRegister from "../../components/MasterAccount/MasterRegister";
 
+import DomainName from "../../components/DomainName";
+
 class MasterLanding extends Component {
   constructor(props) {
     super(props);
@@ -28,6 +30,8 @@ class MasterLanding extends Component {
         <CreateBusiness />
         <h1 className="main-make-user">Make User</h1>
         <MasterRegister />
+
+        <DomainName />
       </div>
     );
   }
