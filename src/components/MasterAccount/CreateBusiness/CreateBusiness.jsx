@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { Mutation } from "react-apollo";
 import { withRouter } from "react-router-dom";
+import { Templates } from "@comfort-order/dry";
 import Mutations from "../../../graphql/mutations";
 
 import Pricing from "../../Features/CreateFeatures/MakePriceing";
@@ -28,9 +29,7 @@ class CreateBusiness extends Component {
       divs: [],
       message: "",
       allFeaturesId: [],
-
       allFeatures: [],
-      // allFeaturesValues:[], rfq get rid of
     };
 
     this.updateCache = this.updateCache.bind(this); // not currently working
@@ -210,11 +209,6 @@ class CreateBusiness extends Component {
       ),
     };
 
-    // this.setState( state =>  {
-    //     const list = state.allFeaturesValues.concat({ [all]:{co:"",form:"",return:"",num:all}});
-    //     return {allFeaturesValues: list};
-    // });
-
     return (
       <div
         key={`Feature${indexForFeature}`}
@@ -260,6 +254,12 @@ class CreateBusiness extends Component {
   }
 
   render() {
+    const displayTemplateDropDown = Object.keys(Templates).map(
+      (templateName) => {
+        return <option value={templateName}>{templateName}</option>;
+      }
+    );
+
     let messageSite;
     if (this.state.message !== "") {
       messageSite = (
@@ -360,6 +360,10 @@ class CreateBusiness extends Component {
                     value={this.state.userId}
                     placeholder="userId"
                   />
+
+                  {/*  */}
+                  {/*  */}
+                  {/*  */}
                   <div className="new-site-data-div">
                     <select
                       className="new-site-data"
@@ -367,10 +371,13 @@ class CreateBusiness extends Component {
                       onChange={this.update("template")}
                     >
                       <option defaultValue>template</option>
-                      <option value="Restaurant">Restaurant</option>
+                      {displayTemplateDropDown}
                     </select>
                   </div>
 
+                  {/*  */}
+                  {/*  */}
+                  {/*  */}
                   <button className="cr-btt" type="submit">
                     Create Site
                   </button>
