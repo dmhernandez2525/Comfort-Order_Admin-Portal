@@ -361,9 +361,6 @@ class CreateBusiness extends Component {
                     placeholder="userId"
                   />
 
-                  {/*  */}
-                  {/*  */}
-                  {/*  */}
                   <div className="new-site-data-div">
                     <select
                       className="new-site-data"
@@ -375,9 +372,6 @@ class CreateBusiness extends Component {
                     </select>
                   </div>
 
-                  {/*  */}
-                  {/*  */}
-                  {/*  */}
                   <button className="cr-btt" type="submit">
                     Create Site
                   </button>
