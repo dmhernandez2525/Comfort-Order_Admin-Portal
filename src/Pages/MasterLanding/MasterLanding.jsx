@@ -7,8 +7,6 @@ import MasterRegister from "../../components/MasterAccount/MasterRegister";
 
 import DomainName from "../../components/DomainName";
 
-import { FileUpload } from "@comfort-order/dry";
-
 class MasterLanding extends Component {
   constructor(props) {
     super(props);
@@ -34,10 +32,6 @@ class MasterLanding extends Component {
         <MasterRegister />
 
         <DomainName />
-
-        <div className="main-upload">
-          <FileUpload />
-        </div>
       </div>
     );
   }

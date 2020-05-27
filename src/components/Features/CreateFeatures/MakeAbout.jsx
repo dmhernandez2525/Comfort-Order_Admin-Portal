@@ -1,8 +1,9 @@
 import React from "react";
 import { Mutation } from "react-apollo";
+import { FileUpload } from "@comfort-order/dry";
+
 import Mutations from "../../../graphql/mutations";
 
-const endpoint = "http://localhost:5000/upload";
 const { CREATE_FEATURE } = Mutations;
 
 class MakeAbout extends React.Component {
@@ -18,8 +19,6 @@ class MakeAbout extends React.Component {
     this.handleFeatureSubmit = this.props.handleFeatureSubmit;
     this.handleSubmit = this.handleSubmit.bind(this);
     this.update = this.update.bind(this);
-    this.updatePic = this.updatePic.bind(this);
-    this.handleUpload = this.handleUpload.bind(this);
   }
 
   handleSubmit(data) {
@@ -35,37 +34,6 @@ class MakeAbout extends React.Component {
         };
       });
     };
-  }
-
-  updatePic() {
-    return (e) => {
-      e.persist();
-      e.preventDefault();
-      this.setState({
-        pic: e.target,
-        description: e.target.value,
-        selectedFile: e.target.files[0],
-      });
-    };
-  }
-
-  handleUpload(target) {
-    const data = new FormData(this.state.pic);
-    data.append("file", this.state.selectedFile, this.state.description);
-
-    fetch(endpoint, {
-      method: "post",
-      body: JSON.stringify(data),
-    })
-      .then((imageUrl) => {
-        alert(imageUrl);
-        this.setState({
-          pic: imageUrl,
-        });
-      })
-      .catch((error) => {
-        alert("Oops some error happened, please try again");
-      });
   }
 
   // EXAMPLE INPUT
@@ -84,9 +52,7 @@ class MakeAbout extends React.Component {
         update={(cache, data) => {
           this.handleSubmit(data.data.makeFeature._id);
         }}
-        onCompleted={(cache, data) => {
-          // this.handleSubmit(cache.makeFeature._id)
-        }}
+        onCompleted={(cache, data) => {}}
       >
         {(CreateFeature, { loading, error, data }) => {
           if (error) {
@@ -94,7 +60,6 @@ class MakeAbout extends React.Component {
           }
           return (
             <div className="format-make-site">
-              <button onClick={this.handleUpload}>handleUpload</button>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -124,20 +89,18 @@ class MakeAbout extends React.Component {
                     value={this.state.text}
                     placeholder="text"
                   />
-                  {/* rfq this needs to use aws upload */}
-                  <input
-                    className="about-data"
-                    type="file"
-                    onChange={this.updatePic("pic")}
-                    // value={this.state.pic.value}
-                  />
-
-                  {/* 
-                    <input className="about-data"
-                        onChange={this.update("pic")}
-                        value={this.state.pic}
-                        placeholder="pic"
-                    />                     */}
+                  <div className="main-upload">
+                    <FileUpload
+                      hasSubmitInput={false}
+                      setImageUrl={(url) =>
+                        this.setState((state) => {
+                          return {
+                            pic: url,
+                          };
+                        })
+                      }
+                    />
+                  </div>
                 </div>
                 <input type="submit" />
               </form>
