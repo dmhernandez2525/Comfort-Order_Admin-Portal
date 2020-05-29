@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 import TestForm from "./TestForm";
 
@@ -53,7 +53,6 @@ const TestFeature = () => {
         Add Form
       </button>
       {forms}
-      {/* <button onClick={handleSetSubmitValues}>Submit Form Values</button> */}
       <button onClick={handleSubmit}>Submit</button>
     </div>
   );

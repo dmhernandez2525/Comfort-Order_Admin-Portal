@@ -43,8 +43,6 @@ const TestForm = ({ handleFormAddValues, submitMyValues }) => {
           type="text"
         />
       </div>
-
-      {/* <button onClick={handleSubmit}>Save</button> */}
     </div>
   );
 };
