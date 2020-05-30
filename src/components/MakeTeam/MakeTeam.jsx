@@ -50,12 +50,15 @@ const MakeTeam = () => {
   if (shouldSubmit) handleSubmit();
 
   return (
-    <div className="test-feature">
-      <button className="test-feature__add-form-button" onClick={handleFormAdd}>
-        Add Team Member
-      </button>
+    <div className="make-team">
+      <div className="make-team__button-wrapper">
+        <button className="make-team__add-form-button" onClick={handleFormAdd}>
+          Add Team Member
+        </button>
+        <button onClick={handleSubmit}>Submit</button>
+      </div>
+
       {forms}
-      <button onClick={handleSubmit}>Submit</button>
     </div>
   );
 };

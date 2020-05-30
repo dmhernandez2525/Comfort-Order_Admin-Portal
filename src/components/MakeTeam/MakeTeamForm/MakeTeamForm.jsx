@@ -82,7 +82,7 @@ const MakeTeamForm = ({ handleFormAddValues, submitMyValues }) => {
   // End logic for lower component
 
   return (
-    <div>
+    <div className="team-form">
       {/* Start markdown for this component */}
       <div>FORM</div>
       <div>
@@ -111,15 +111,18 @@ const MakeTeamForm = ({ handleFormAddValues, submitMyValues }) => {
       </div>
       {/* End markdown for this component */}
       {/* Start markdown for lower component */}
-      <div className="test-feature">
-        <button
-          className="test-feature__add-form-button"
-          onClick={handleFormAdd}
-        >
-          Add SocialLink
-        </button>
+      <div className="team-form__lower-inputs">
+        <div className="team-form__button-wrapper">
+          <button
+            className="team-form__add-form-button"
+            onClick={handleFormAdd}
+          >
+            Add SocialLink
+          </button>
+          <button onClick={handleLowerSubmit}>Submit</button>
+        </div>
+
         {forms}
-        <button onClick={handleLowerSubmit}>Submit</button>
       </div>
       {/* End markdown for lower component */}
     </div>
