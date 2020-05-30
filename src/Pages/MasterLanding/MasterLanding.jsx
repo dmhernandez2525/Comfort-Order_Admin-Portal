@@ -2,11 +2,11 @@ import React, { Component } from "react";
 import { withRouter } from "react-router-dom";
 import AllBusiness from "../../components/MasterAccount/AllBusiness/AllBusiness";
 import AllBusinessUsers from "../../components/MasterAccount/AllBusinessUsers/AllBusinessUsers";
-import CreateBusiness from "../../components/MasterAccount/CreateBusiness";
+import CreateBusiness from "../../components/CreateBusiness";
+// import CreateBusiness from "../../components/MasterAccount/CreateBusiness";
 import MasterRegister from "../../components/MasterAccount/MasterRegister";
 
 import DomainName from "../../components/DomainName";
-import MakeFeature from "../../components/MakeFeature";
 
 class MasterLanding extends Component {
   constructor(props) {
@@ -21,7 +21,6 @@ class MasterLanding extends Component {
   render() {
     return (
       <div>
-        <MakeFeature />
         <br />
         <br />
         <h1 className="main-all-sites">All Business Sites</h1>

@@ -6,14 +6,14 @@ import MakeTeam from "../MakeTeam";
 
 const { CREATE_FEATURE } = Mutations;
 
-const MakeFeature = ({ handleFeatureSubmit }) => {
+const MakeFeature = ({ handleFeatureSubmit, feature }) => {
   const [featureData, setFeatureData] = useState("");
   return (
     <Mutation
       mutation={CREATE_FEATURE}
       update={(cache, data) => {
         debugger;
-        // handleFeatureSubmit(this.props.feature, data.data.makeFeature._id);
+        handleFeatureSubmit(feature, data.data.makeFeature._id);
       }}
       onCompleted={(cache, data) => {}}
     >

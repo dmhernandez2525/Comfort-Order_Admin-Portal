@@ -1,0 +1,35 @@
+.create-business {
+  &__select {
+    height: 0;
+    width: 0;
+    opacity: 0;
+  }
+  &__select-active {
+    height: initial;
+    width: initial;
+    opacity: 1;
+  }
+
+  &__select-wrapper {
+    text-align: center;
+  }
+  &__feature-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+  &__button-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 50px;
+  }
+  &__feature-input-wrapper {
+    width: 80%;
+    margin-top: 50px;
+    min-height: 20vh;
+    height: -moz-fit-content;
+    height: fit-content;
+    margin-bottom: 100px;
+    border: 1px solid black;
+    box-shadow: 9px 4px 9px 8px #8888887d;
+  }
+}
