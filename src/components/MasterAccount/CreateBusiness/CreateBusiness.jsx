@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import { Mutation } from "react-apollo";
 import { withRouter } from "react-router-dom";
-import { Templates } from "@comfort-order/dry";
+import { Templates, AccordionSingle } from "@comfort-order/dry";
 import Mutations from "../../../graphql/mutations";
 
 import Pricing from "../../Features/CreateFeatures/MakePriceing";
@@ -13,6 +13,7 @@ import Team from "../../MakeFeature";
 // import Team from "../../Features/CreateFeatures/MakeTeam";
 import Menu from "../../Features/CreateFeatures/MakeMenu";
 
+import "./CreateBusiness.scss";
 const { CREATE_BUSINESS } = Mutations;
 
 class CreateBusiness extends Component {
@@ -225,7 +226,7 @@ class CreateBusiness extends Component {
             indexForFeature
           )}
         >
-          <option defaultValue>{`Feature ${indexForFeature}`} </option>
+          <option defaultValue>{`Feature ${indexForFeature + 1}`} </option>
           <option value="About">About</option>
           <option value="ImageCarousel">ImageCarousel</option>
           <option value="SpotlightGallery">SpotlightGallery</option>
@@ -280,16 +281,22 @@ class CreateBusiness extends Component {
         <div
           key={`featureDiv${i}`}
           id={`featureDiv${i}`}
-          className="FeatureDynamic"
+          className="create-business__feature-wrapper"
         >
-          <h1> {`Feature${i}`} </h1>
           {this.state.divs[i]}
         </div>
       );
       return (
-        <div key={`featureDiv${i}`} className="featureWrap">
-          {featureSelector}
-          {featureInput}
+        <div className="create-business__accordion-wrapper">
+          <AccordionSingle text={`Feature${i + 1}`}>
+            <div
+              key={`featureDiv${i}`}
+              className="create-business__feature-select-wrapper"
+            >
+              {featureSelector}
+              {featureInput}
+            </div>
+          </AccordionSingle>
         </div>
       );
     });

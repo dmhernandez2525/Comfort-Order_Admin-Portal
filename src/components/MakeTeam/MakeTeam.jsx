@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-
+import { AccordionSingle } from "@comfort-order/dry";
 import MakeTeamForm from "./MakeTeamForm";
 
 import "./MakeTeam.scss";
@@ -16,11 +16,13 @@ const MakeTeam = ({ setFeatureData }) => {
   const handleFormAdd = async () => {
     await setForms(
       forms.concat(
-        <MakeTeamForm
-          key={forms.length}
-          handleFormAddValues={handleFormAddValues}
-          submitMyValues={false}
-        />
+        <AccordionSingle text={`Employee Number ${forms.length + 1}`}>
+          <MakeTeamForm
+            key={forms.length}
+            handleFormAddValues={handleFormAddValues}
+            submitMyValues={false}
+          />
+        </AccordionSingle>
       )
     );
   };

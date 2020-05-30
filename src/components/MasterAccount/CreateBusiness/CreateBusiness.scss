@@ -1,0 +1,19 @@
+.create-business {
+  &__feature-wrapper {
+    width: 90%;
+    height: -webkit-fit-content;
+    height: -moz-fit-content;
+    background-color: #fff;
+  }
+  &__accordion-wrapper {
+    width: 90%;
+    margin-left: 5%;
+  }
+
+  &__feature-select-wrapper {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 9px 4px 9px 8px #8888887d;
+  }
+}
