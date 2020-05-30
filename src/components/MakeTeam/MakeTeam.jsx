@@ -39,7 +39,7 @@ const MakeTeam = () => {
   const handleSubmit = () => {
     if (shouldSubmit) {
       let test = valuesAllFormValues;
-
+      debugger;
       //  you can no return all of the data with from hear using
       //  the valuesAllFormValues peace of state
     } else {

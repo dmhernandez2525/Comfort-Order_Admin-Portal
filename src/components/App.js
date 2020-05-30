@@ -6,6 +6,8 @@ import MasterLanding from "../Pages/MasterLanding";
 import AuthRoute from "../util/route_util";
 import Nav from "./Nav";
 
+import "@comfort-order/dry/dist/index.css";
+
 require("dotenv").config();
 
 const App = () => {

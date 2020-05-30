@@ -1,4 +1,16 @@
 import React, { useState, useEffect, Component } from "react";
+import { FileUpload, Input } from "@comfort-order/dry";
+// id: "",
+// uploadUrl: "http://localhost:5000/upload",
+// uploadFileName: "myImage",
+// hasSubmitInput: true,
+// setImageUrl: null,
+// setError: null,
+// setSuccess: null,
+// label: "Please select a file to upload",
+// uploadButtonLabel: "Upload",
+// disable: false,
+// className: ""
 
 import MakeTeamSocialLinks from "./MakeTeamSocialLinks";
 
@@ -84,46 +96,47 @@ const MakeTeamForm = ({ handleFormAddValues, submitMyValues }) => {
   return (
     <div className="team-form">
       {/* Start markdown for this component */}
-      <div>FORM</div>
-      <div>
-        <input
-          value={pic}
-          onChange={(e) => setPic(e.target.value)}
-          type="text"
-        />
-        Pic
+      <p className="team-form__header">Employee Information Form</p>
+
+      <div className="team-form__main-inputs-wrapper">
+        <div className="team-form__main-inputs">
+          <FileUpload
+            className="team-form__fileupload"
+            label="Headshot:"
+            setImageUrl={setPic}
+            hasSubmitInput={false}
+          />
+          <Input
+            label="Employee Name"
+            onChange={(e) => setName(e.target.value)}
+            type="text"
+          />
+          <Input
+            label="Employee Bio"
+            onChange={(e) => setAbout(e.target.value)}
+            type="text"
+          />
+        </div>
       </div>
-      <div>
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          type="text"
-        />
-        name
-      </div>
-      <div>
-        <input
-          value={about}
-          onChange={(e) => setAbout(e.target.value)}
-          type="text"
-        />
-        About
-      </div>
+
       {/* End markdown for this component */}
       {/* Start markdown for lower component */}
-      <div className="team-form__lower-inputs">
-        <div className="team-form__button-wrapper">
-          <button
-            className="team-form__add-form-button"
-            onClick={handleFormAdd}
-          >
-            Add SocialLink
-          </button>
-          <button onClick={handleLowerSubmit}>Submit</button>
-        </div>
+      <div className="team-form__lower-inputs-wrapper">
+        <div className="team-form__lower-inputs">
+          <div className="team-form__button-wrapper">
+            <button
+              className="team-form__add-form-button"
+              onClick={handleFormAdd}
+            >
+              Add SocialLink
+            </button>
+            <button onClick={handleLowerSubmit}>Submit</button>
+          </div>
 
-        {forms}
+          {forms}
+        </div>
       </div>
+
       {/* End markdown for lower component */}
     </div>
   );
