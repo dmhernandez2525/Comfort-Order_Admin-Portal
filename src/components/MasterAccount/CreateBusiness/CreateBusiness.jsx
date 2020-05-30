@@ -9,7 +9,8 @@ import About from "../../Features/CreateFeatures/MakeAbout";
 import Hours from "../../Features/CreateFeatures/MakeHours";
 import ImageCarousel from "../../Features/CreateFeatures/MakeImageCarousel";
 import SpotlightGallery from "../../Features/CreateFeatures/MakeSpotlightGallery";
-import Team from "../../Features/CreateFeatures/MakeTeam";
+import Team from "../../MakeFeature";
+// import Team from "../../Features/CreateFeatures/MakeTeam";
 import Menu from "../../Features/CreateFeatures/MakeMenu";
 
 const { CREATE_BUSINESS } = Mutations;

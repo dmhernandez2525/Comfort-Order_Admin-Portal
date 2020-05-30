@@ -1,0 +1,10 @@
+.master-landing {
+  &__nav-options {
+    height: 0px;
+    opacity: 0;
+  }
+  &__nav-options-active {
+    height: initial;
+    opacity: 1;
+  }
+}
