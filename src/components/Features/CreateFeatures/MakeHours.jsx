@@ -54,6 +54,38 @@ class MakeHours extends React.Component {
   //   }
 
   render() {
+    const daysArray = [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ];
+    const displayDaysInputs = daysArray.map((day) => {
+      return (
+        <div className="day-data-holder">
+          <div>
+            <h1>{day}</h1>
+          </div>
+
+          <input
+            className="day-data"
+            onChange={this.update(day, 0)}
+            value={this.state[day][0]}
+            placeholder="From"
+          />
+          <input
+            className="day-data"
+            onChange={this.update(day, 1)}
+            value={this.state[day][1]}
+            placeholder="To"
+          />
+        </div>
+      );
+    });
+
     return (
       <Mutation
         mutation={CREATE_FEATURE}
@@ -89,140 +121,8 @@ class MakeHours extends React.Component {
                   });
                 }}
               >
-                <div className="days">
-                  <div className="day-data-holder">
-                    <div>
-                      <h1>Monday</h1>
-                    </div>
+                <div className="days">{displayDaysInputs}</div>
 
-                    <input
-                      className="day-data"
-                      onChange={this.update("Monday", 0)}
-                      value={this.state.Monday[0]}
-                      placeholder="From"
-                    />
-                    <input
-                      className="day-data"
-                      onChange={this.update("Monday", 1)}
-                      value={this.state.Monday[1]}
-                      placeholder="To"
-                    />
-                  </div>
-
-                  <div className="day-data-holder">
-                    <div>
-                      <h1>Tuesday</h1>
-                    </div>
-
-                    <input
-                      className="day-data"
-                      onChange={this.update("Tuesday", 0)}
-                      value={this.state.Tuesday[0]}
-                      placeholder="From"
-                    />
-                    <input
-                      className="day-data"
-                      onChange={this.update("Tuesday", 1)}
-                      value={this.state.Tuesday[1]}
-                      placeholder="To"
-                    />
-                  </div>
-
-                  <div className="day-data-holder">
-                    <div>
-                      <h1>Wednesday</h1>
-                    </div>
-
-                    <input
-                      className="day-data"
-                      onChange={this.update("Wednesday", 0)}
-                      value={this.state.Wednesday[0]}
-                      placeholder="From"
-                    />
-                    <input
-                      className="day-data"
-                      onChange={this.update("Wednesday", 1)}
-                      value={this.state.Wednesday[1]}
-                      placeholder="To"
-                    />
-                  </div>
-
-                  <div className="day-data-holder">
-                    <div>
-                      <h1>Thursday</h1>
-                    </div>
-
-                    <input
-                      className="day-data"
-                      onChange={this.update("Thursday", 0)}
-                      value={this.state.Thursday[0]}
-                      placeholder="From"
-                    />
-                    <input
-                      className="day-data"
-                      onChange={this.update("Thursday", 1)}
-                      value={this.state.Thursday[1]}
-                      placeholder="To"
-                    />
-                  </div>
-
-                  <div className="day-data-holder">
-                    <div>
-                      <h1>Friday</h1>
-                    </div>
-
-                    <input
-                      className="day-data"
-                      onChange={this.update("Friday", 0)}
-                      value={this.state.Friday[0]}
-                      placeholder="From"
-                    />
-                    <input
-                      className="day-data"
-                      onChange={this.update("Friday", 1)}
-                      value={this.state.Friday[1]}
-                      placeholder="To"
-                    />
-                  </div>
-
-                  <div className="day-data-holder">
-                    <div>
-                      <h1>Saturday</h1>
-                    </div>
-
-                    <input
-                      className="day-data"
-                      onChange={this.update("Saturday", 0)}
-                      value={this.state.Saturday[0]}
-                      placeholder="From"
-                    />
-                    <input
-                      className="day-data"
-                      onChange={this.update("Saturday", 1)}
-                      value={this.state.Saturday[1]}
-                      placeholder="To"
-                    />
-                  </div>
-
-                  <div className="day-data-holder">
-                    <div>
-                      <h1>Sunday</h1>
-                    </div>
-
-                    <input
-                      className="day-data"
-                      onChange={this.update("Sunday", 0)}
-                      value={this.state.Sunday[0]}
-                      placeholder="From"
-                    />
-                    <input
-                      className="day-data"
-                      onChange={this.update("Sunday", 1)}
-                      value={this.state.Sunday[1]}
-                      placeholder="To"
-                    />
-                  </div>
-                </div>
                 <input type="submit" />
               </form>
             </div>
