@@ -4,7 +4,7 @@ import MakeTeamForm from "./MakeTeamForm";
 
 import "./MakeTeam.scss";
 
-const MakeTeam = () => {
+const MakeTeam = ({ setFeatureData }) => {
   const [forms, setForms] = useState([]);
   const [valuesAllFormValues, setAllFormValues] = useState([]);
   const [shouldSubmit, setShouldSubmit] = useState(false);
@@ -39,7 +39,25 @@ const MakeTeam = () => {
   const handleSubmit = () => {
     if (shouldSubmit) {
       let test = valuesAllFormValues;
-      debugger;
+      let allMembers = {};
+
+      test.forEach((member, index) => {
+        let socialLinks = {};
+
+        member.socialLinks.forEach((socialLinkObject) => {
+          let socalName = Object.keys(socialLinkObject)[0];
+          socialLinks[socalName] = socialLinkObject[socalName];
+        });
+
+        allMembers[`member${index}`] = {
+          pic: member.pic,
+          name: member.name,
+          about: member.about,
+          socialLinks: socialLinks,
+        };
+      });
+      setShouldSubmit(false);
+      setFeatureData(allMembers);
       //  you can no return all of the data with from hear using
       //  the valuesAllFormValues peace of state
     } else {
@@ -64,24 +82,3 @@ const MakeTeam = () => {
 };
 
 export default MakeTeam;
-
-// EXAMPLE INPUT
-//   data:{
-//     member1: {
-//         pic:"https://ca.slack-edge.com/TL86V04VD-UL6LL1UJC-e8394a6f6209-48",
-//         name: "Tom",
-//         about: "Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt.",
-//         socialLinks: {
-//              facebook:{
-//                  url:"https://www.facebook.com",
-//              },
-//              instagram:{
-//                  url:"https://www.instagram.com",
-//              },
-//              linkedin:{
-//                  url:"https://www.linkedin.com",
-//              }
-//          },
-//
-//     },
-// }

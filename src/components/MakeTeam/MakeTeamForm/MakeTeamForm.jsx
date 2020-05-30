@@ -79,7 +79,6 @@ const MakeTeamForm = ({ handleFormAddValues, submitMyValues }) => {
     if (shouldSubmit) {
       //  you can no return all of the data with from hear using
       //  the valuesAllFormValues peace of state
-      let test = valuesAllFormValues;
 
       // after the first time you should not call agein
       setShouldSubmit(false);

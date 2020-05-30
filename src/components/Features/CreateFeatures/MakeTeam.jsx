@@ -89,6 +89,7 @@ class MakeTeam extends React.Component {
         socialLinks: newFormat,
       };
     });
+    debugger;
     return returnState;
   }
 
@@ -190,5 +191,86 @@ class MakeTeam extends React.Component {
 
 export default MakeTeam;
 
-// https://ca.slack-edge.com/TL86V04VD-UL6LL1UJC-e8394a6f6209-48
-// facebook: :https://www.facebook.com/*linkedin: :https://www.facebook.com/*twitter: :https://www.facebook.com/
+// import React from "react";
+// import { Mutation } from "react-apollo";
+// import Mutations from "../../../graphql/mutations";
+// const { CREATE_FEATURE } = Mutations;
+
+// class MakeTeam extends React.Component {
+//   constructor(props) {
+
+//     this.handleFeatureSubmit = this.props.handleFeatureSubmit;
+//     this.handleSubmit = this.handleSubmit.bind(this);
+//   }
+
+//   handleSubmit() {
+//     let returnState = {};
+//     this.state.rowValues.forEach((obj, i) => {
+//       let social = Object.keys(obj.counter)[3];
+//       let newFormat = {};
+//       let newFormatUrl = obj.counter[social].url.split("*");
+//       newFormatUrl.forEach((data) => {
+//         let formating = data.split(": :");
+//         newFormat[formating[0]] = { url: formating[1] };
+//       });
+//       returnState[`member${i}`] = {
+//         pic: obj.counter[`pic${i}`],
+//         name: obj.counter[`name${i}`],
+//         about: obj.counter[`about${i}`],
+//         socialLinks: newFormat,
+//       };
+//     });
+//     debugger
+//     return returnState;
+//   }
+
+//   render() {
+//     return (
+//       <Mutation
+//         mutation={CREATE_FEATURE}
+//         update={(cache, data) => {
+//           debugger;
+//           this.handleFeatureSubmit(
+//             this.props.feature,
+//             data.data.makeFeature._id
+//           );
+//         }}
+//         onCompleted={(cache, data) => {}}
+//       >
+//         {(CreateFeature, { loading, error, data }) => {
+//           if (error) {
+//             return <div>{error.networkError.message}</div>;
+//           }
+//           return (
+
+//               <div className="team-div">
+//                 <form
+//                   className="team-submit"
+//                   onSubmit={(e) => {
+//                     e.preventDefault();
+//                     let data = this.handleSubmit();
+//                     data = JSON.stringify(data);
+//                     let order = this.props.feature.toString();
+//                     CreateFeature({
+//                       variables: {
+//                         cssName: "1",
+//                         name: "Team",
+//                         data: data,
+//                         order: order,
+//                       },
+//                     });
+//                   }}
+//                 >
+
+//                   <input type="submit" />
+//                 </form>
+//               </div>
+
+//           );
+//         }}
+//       </Mutation>
+//     );
+//   }
+// }
+
+// export default MakeTeam;

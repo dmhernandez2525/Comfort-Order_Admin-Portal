@@ -10,7 +10,7 @@ const MakeTeamSocialLinks = ({ handleFormAddValues, submitMyValues }) => {
 
   const handleSubmit = () => {
     if (submitMyValues) {
-      const allValues = { url, name };
+      const allValues = { [name]: { url } };
       const submitValues = async () => {
         await handleFormAddValues(allValues);
       };
