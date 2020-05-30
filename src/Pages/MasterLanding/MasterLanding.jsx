@@ -6,6 +6,7 @@ import CreateBusiness from "../../components/MasterAccount/CreateBusiness";
 import MasterRegister from "../../components/MasterAccount/MasterRegister";
 
 import DomainName from "../../components/DomainName";
+import MakeTeam from "../../components/MakeTeam";
 
 class MasterLanding extends Component {
   constructor(props) {
@@ -20,6 +21,7 @@ class MasterLanding extends Component {
   render() {
     return (
       <div>
+        <MakeTeam />
         <br />
         <br />
         <h1 className="main-all-sites">All Business Sites</h1>
