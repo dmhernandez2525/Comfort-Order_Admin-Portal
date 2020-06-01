@@ -5,6 +5,7 @@ import Mutations from "../../graphql/mutations";
 import MakeTeam from "../Features/MakeTeam";
 import MakePricing from "../Features/MakePricing";
 import MakeSpotlightGallery from "../Features/MakeSpotlightGallery";
+import MakeImageCarousel from "../Features/MakeImageCarousel";
 
 const { CREATE_FEATURE } = Mutations;
 
@@ -28,7 +29,7 @@ const MakeFeature = ({ handleFeatureSubmit, feature, returnType }) => {
           Pricing: MakePricing,
           // About
           // Hours
-          // ImageCarousel
+          ImageCarousel: MakeImageCarousel,
           // Menu
         };
         const ComponentType = Components[returnType];
