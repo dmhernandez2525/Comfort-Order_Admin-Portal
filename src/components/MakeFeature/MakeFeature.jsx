@@ -2,19 +2,18 @@ import React, { useState } from "react";
 import { Mutation } from "react-apollo";
 
 import Mutations from "../../graphql/mutations";
-import MakeTeam from "../MakeTeam";
-import MakeSpotlightGallery from "../MakeSpotlightGallery";
+import MakeTeam from "../Features/MakeTeam";
+import MakePricing from "../Features/MakePricing";
+import MakeSpotlightGallery from "../Features/MakeSpotlightGallery";
 
 const { CREATE_FEATURE } = Mutations;
 
 const MakeFeature = ({ handleFeatureSubmit, feature, returnType }) => {
-  debugger;
   const [featureData, setFeatureData] = useState("");
   return (
     <Mutation
       mutation={CREATE_FEATURE}
       update={(cache, data) => {
-        debugger;
         handleFeatureSubmit(feature, data.data.makeFeature._id);
       }}
       onCompleted={(cache, data) => {}}
@@ -26,7 +25,7 @@ const MakeFeature = ({ handleFeatureSubmit, feature, returnType }) => {
         const Components = {
           Team: MakeTeam,
           SpotlightGallery: MakeSpotlightGallery,
-          // Pricing
+          Pricing: MakePricing,
           // About
           // Hours
           // ImageCarousel

@@ -4,7 +4,8 @@ import { withRouter } from "react-router-dom";
 import { Templates, AccordionSingle, Select } from "@comfort-order/dry";
 import Mutations from "../../../graphql/mutations";
 
-import Pricing from "../../Features/CreateFeatures/MakePriceing";
+import Pricing from "../../MakeFeature";
+// import Pricing from "../../Features/CreateFeatures/MakePriceing";
 import About from "../../Features/CreateFeatures/MakeAbout";
 import Hours from "../../Features/CreateFeatures/MakeHours";
 import ImageCarousel from "../../Features/CreateFeatures/MakeImageCarousel";
