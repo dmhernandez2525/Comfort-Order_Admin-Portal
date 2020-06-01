@@ -4,15 +4,15 @@ import { withRouter } from "react-router-dom";
 import { Templates, AccordionSingle, Select } from "@comfort-order/dry";
 import Mutations from "../../../graphql/mutations";
 
-import Pricing from "../../MakeFeature";
+import Pricing from "../../MakeFeatureHoc";
 // import Pricing from "../../Features/CreateFeatures/MakePriceing";
 import About from "../../Features/CreateFeatures/MakeAbout";
 import Hours from "../../Features/CreateFeatures/MakeHours";
-import ImageCarousel from "../../MakeFeature";
+import ImageCarousel from "../../MakeFeatureHoc";
 // import ImageCarousel from "../../Features/CreateFeatures/MakeImageCarousel";
-import SpotlightGallery from "../../MakeFeature";
+import SpotlightGallery from "../../MakeFeatureHoc";
 // import SpotlightGallery from "../../Features/CreateFeatures/MakeSpotlightGallery";
-import Team from "../../MakeFeature";
+import Team from "../../MakeFeatureHoc";
 // import Team from "../../Features/CreateFeatures/MakeTeam";
 import Menu from "../../Features/CreateFeatures/MakeMenu";
 
