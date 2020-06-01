@@ -46,14 +46,19 @@ const TestFeature = () => {
   };
 
   if (shouldSubmit) handleSubmit();
-
   return (
-    <div className="test-feature">
-      <button className="test-feature__add-form-button" onClick={handleFormAdd}>
-        Add Form
-      </button>
+    <div className="spotlight-gallery">
+      <div className="spotlight-gallery__button-wrapper">
+        <button
+          className="spotlight-gallery__add-form-button"
+          onClick={handleFormAdd}
+        >
+          Add Form
+        </button>
+        <button onClick={handleSubmit}>Submit</button>
+      </div>
+
       {forms}
-      <button onClick={handleSubmit}>Submit</button>
     </div>
   );
 };

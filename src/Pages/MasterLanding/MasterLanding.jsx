@@ -7,6 +7,7 @@ import AllBusinessUsers from "../../components/MasterAccount/AllBusinessUsers/Al
 // import CreateBusiness from "../../components/CreateBusiness";
 import CreateBusiness from "../../components/MasterAccount/CreateBusiness";
 import MasterRegister from "../../components/MasterAccount/MasterRegister";
+import MakeSpotlightGallery from "../../components/MakeSpotlightGallery";
 
 import DomainName from "../../components/DomainName";
 
@@ -20,6 +21,7 @@ const MasterLanding = () => {
     "AllBusinessUsers",
     "MakeUser",
     "DomainName",
+    "Test",
   ];
   const displayNavButtons = navOptions.map((navOption) => {
     return <button onClick={() => setActive(navOption)}>{navOption}</button>;
@@ -77,6 +79,15 @@ const MasterLanding = () => {
       >
         <h1 className="main-all-sites">Domain Name</h1>
         <DomainName />
+      </div>
+
+      <div
+        className={classnames({
+          "master-landing__nav-options": true,
+          "master-landing__nav-options-active": active === "Test",
+        })}
+      >
+        <MakeSpotlightGallery />
       </div>
     </div>
   );

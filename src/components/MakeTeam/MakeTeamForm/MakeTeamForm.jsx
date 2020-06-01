@@ -1,16 +1,5 @@
 import React, { useState, useEffect, Component } from "react";
 import { FileUpload, Input } from "@comfort-order/dry";
-// id: "",
-// uploadUrl: "http://localhost:5000/upload",
-// uploadFileName: "myImage",
-// hasSubmitInput: true,
-// setImageUrl: null,
-// setError: null,
-// setSuccess: null,
-// label: "Please select a file to upload",
-// uploadButtonLabel: "Upload",
-// disable: false,
-// className: ""
 
 import MakeTeamSocialLinks from "./MakeTeamSocialLinks";
 

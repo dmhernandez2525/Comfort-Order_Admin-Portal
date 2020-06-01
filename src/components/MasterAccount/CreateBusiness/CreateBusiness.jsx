@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import { Mutation } from "react-apollo";
 import { withRouter } from "react-router-dom";
-import { Templates, AccordionSingle } from "@comfort-order/dry";
+import { Templates, AccordionSingle, Select } from "@comfort-order/dry";
 import Mutations from "../../../graphql/mutations";
 
 import Pricing from "../../Features/CreateFeatures/MakePriceing";
@@ -219,6 +219,20 @@ class CreateBusiness extends Component {
         }}
         className="FeatureDiv"
       >
+        {/* <Select
+          onClick={(value) => console.log(value)}
+          onChange={(value) => setName(value)}
+          defaultValue={`Feature ${indexForFeature + 1}`}
+          children={{
+            About: "About",
+            ImageCarousel: "ImageCarousel",
+            SpotlightGallery: "SpotlightGallery",
+            Team: "Team",
+            Pricing: "Pricing",
+            Menu: "Menu",
+            Hours: "Hours",
+          }}
+        /> */}
         <select
           className="new-site-data FeatureNum"
           onChange={this.updateFeature(

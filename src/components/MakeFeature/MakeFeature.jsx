@@ -6,7 +6,8 @@ import MakeTeam from "../MakeTeam";
 
 const { CREATE_FEATURE } = Mutations;
 
-const MakeFeature = ({ handleFeatureSubmit, feature }) => {
+const MakeFeature = ({ handleFeatureSubmit, feature, returnType }) => {
+  debugger;
   const [featureData, setFeatureData] = useState("");
   return (
     <Mutation
