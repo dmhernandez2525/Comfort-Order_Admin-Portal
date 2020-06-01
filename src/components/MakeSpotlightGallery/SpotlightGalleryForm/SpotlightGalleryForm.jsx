@@ -21,11 +21,10 @@ const SpotlightGalleryForm = ({ handleFormAddValues, submitMyValues }) => {
 
   return (
     <div>
-      <div>FORM</div>
+      <div className="spotlight-gallery-form__header">FORM</div>
       <div>
-        <div className="team-form__main-inputs">
+        <div className="spotlight-gallery-form__main-inputs">
           <FileUpload
-            className="team-form__fileupload"
             label="Pic:"
             setImageUrl={setPicUrl}
             hasSubmitInput={false}

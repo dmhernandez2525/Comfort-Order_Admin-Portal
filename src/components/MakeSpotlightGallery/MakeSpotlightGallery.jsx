@@ -4,7 +4,7 @@ import SpotlightGalleryForm from "./SpotlightGalleryForm";
 
 import "./MakeSpotlightGallery.scss";
 
-const MakeSpotlightGallery = () => {
+const MakeSpotlightGallery = ({ setFeatureData }) => {
   const [forms, setForms] = useState([]);
   const [valuesAllFormValues, setAllFormValues] = useState([]);
   const [shouldSubmit, setShouldSubmit] = useState(false);
@@ -40,6 +40,12 @@ const MakeSpotlightGallery = () => {
     if (shouldSubmit) {
       //  you can no return all of the data with from hear using
       //  the valuesAllFormValues peace of state
+      const returnImageObject = {};
+      valuesAllFormValues.forEach((imgObj, index) => {
+        returnImageObject[`img${index}`] = imgObj;
+      });
+      setShouldSubmit(false);
+      setFeatureData(returnImageObject);
     } else {
       handleSetSubmitValues();
     }
@@ -64,19 +70,3 @@ const MakeSpotlightGallery = () => {
 };
 
 export default MakeSpotlightGallery;
-
-// EXAMPLE INPUT
-//   data:{
-//     img1: {
-//         picUrl:"https://ca.slack-edge.com/TL86V04VD-UL6LL1UJC-e8394a6f6209-48",
-//         comment: "Curabitur eu eros et risus rutrum elementum.Phasellus a quam lobortis magna viverra tempus.Sed dictum nibh porttitor aliquet pulvinar.Pellentesque vestibulum erat eu ex laoreet volutpat."
-//     },
-//     img2: {
-//         picUrl:"https://ca.slack-edge.com/TL86V04VD-UL6LL1UJC-e8394a6f6209-48",
-//         comment: "Curabitur eu eros et risus rutrum elementum.Phasellus a quam lobortis magna viverra tempus.Sed dictum nibh porttitor aliquet pulvinar.Pellentesque vestibulum erat eu ex laoreet volutpat."
-//     },
-//     img3: {
-//         picUrl:"https://ca.slack-edge.com/TL86V04VD-UL6LL1UJC-e8394a6f6209-48",
-//         comment: "Curabitur eu eros et risus rutrum elementum.Phasellus a quam lobortis magna viverra tempus.Sed dictum nibh porttitor aliquet pulvinar.Pellentesque vestibulum erat eu ex laoreet volutpat."
-//     }
-// }

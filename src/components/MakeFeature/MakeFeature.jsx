@@ -3,6 +3,7 @@ import { Mutation } from "react-apollo";
 
 import Mutations from "../../graphql/mutations";
 import MakeTeam from "../MakeTeam";
+import MakeSpotlightGallery from "../MakeSpotlightGallery";
 
 const { CREATE_FEATURE } = Mutations;
 
@@ -22,15 +23,25 @@ const MakeFeature = ({ handleFeatureSubmit, feature, returnType }) => {
         if (error) {
           return <div>{error.networkError.message}</div>;
         }
+        const Components = {
+          Team: MakeTeam,
+          SpotlightGallery: MakeSpotlightGallery,
+          // Pricing
+          // About
+          // Hours
+          // ImageCarousel
+          // Menu
+        };
+        const ComponentType = Components[returnType];
         return (
           <div className="">
-            <MakeTeam setFeatureData={setFeatureData} />
+            <ComponentType setFeatureData={setFeatureData} />
             <button
               onClick={() =>
                 CreateFeature({
                   variables: {
                     cssName: "1",
-                    name: "Team",
+                    name: returnType,
                     data: JSON.stringify(featureData),
                     order: "1",
                   },

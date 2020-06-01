@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 
-import TestForm from "./TestForm";
+import TestFeatureForm from "./TestFeatureForm";
 
 import "./TestFeature.scss";
 
-const TestFeature = () => {
+const TestFeature = ({ setFeatureData }) => {
   const [forms, setForms] = useState([]);
   const [valuesAllFormValues, setAllFormValues] = useState([]);
   const [shouldSubmit, setShouldSubmit] = useState(false);
@@ -16,7 +16,7 @@ const TestFeature = () => {
   const handleFormAdd = async () => {
     await setForms(
       forms.concat(
-        <TestForm
+        <TestFeatureForm
           key={forms.length}
           handleFormAddValues={handleFormAddValues}
           submitMyValues={false}
@@ -40,6 +40,14 @@ const TestFeature = () => {
     if (shouldSubmit) {
       //  you can no return all of the data with from hear using
       //  the valuesAllFormValues peace of state
+      // example
+      // const returnImageObject = {};
+      // valuesAllFormValues.forEach((imgObj, index) => {
+      //   returnImageObject[`img${index}`] = imgObj;
+      // });
+      // setFeatureData(returnImageObject);
+
+      setShouldSubmit(false);
     } else {
       handleSetSubmitValues();
     }
@@ -47,10 +55,10 @@ const TestFeature = () => {
 
   if (shouldSubmit) handleSubmit();
   return (
-    <div className="spotlight-gallery">
-      <div className="spotlight-gallery__button-wrapper">
+    <div className="test-feature">
+      <div className="test-feature__button-wrapper">
         <button
-          className="spotlight-gallery__add-form-button"
+          className="test-feature__add-form-button"
           onClick={handleFormAdd}
         >
           Add Form

@@ -21,27 +21,25 @@ const TestForm = ({ handleFormAddValues, submitMyValues }) => {
 
   return (
     <div>
-      <div>FORM</div>
+      <div className="test-feature-form__header">FORM Name</div>
       <div>
-        <input
-          value={valueX}
-          onChange={(e) => setValueX(e.target.value)}
-          type="text"
-        />
-      </div>
-      <div>
-        <input
-          value={valueY}
-          onChange={(e) => setValueY(e.target.value)}
-          type="text"
-        />
-      </div>
-      <div>
-        <input
-          value={valueZ}
-          onChange={(e) => setValueZ(e.target.value)}
-          type="text"
-        />
+        <div className="test-feature-form__main-inputs">
+          <input
+            value={valueX}
+            onChange={(e) => setValueX(e.target.value)}
+            type="text"
+          />
+          <input
+            value={valueY}
+            onChange={(e) => setValueY(e.target.value)}
+            type="text"
+          />
+          <input
+            value={valueZ}
+            onChange={(e) => setValueZ(e.target.value)}
+            type="text"
+          />
+        </div>
       </div>
     </div>
   );
