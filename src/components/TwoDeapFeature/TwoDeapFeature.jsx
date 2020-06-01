@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 
-import TestFeatureForm from "./TestFeatureForm";
+import TwoDeapFeatureForm from "./TwoDeapFeatureForm";
 
-import "./TestFeature.scss";
+import "./TwoDeapFeature.scss";
 
-const TestFeature = ({ setFeatureData }) => {
+const TwoDeapFeature = ({ setFeatureData }) => {
   const [forms, setForms] = useState([]);
   const [valuesAllFormValues, setAllFormValues] = useState([]);
   const [shouldSubmit, setShouldSubmit] = useState(false);
@@ -16,7 +16,7 @@ const TestFeature = ({ setFeatureData }) => {
   const handleFormAdd = async () => {
     await setForms(
       forms.concat(
-        <TestFeatureForm
+        <TwoDeapFeatureForm
           key={forms.length}
           handleFormAddValues={handleFormAddValues}
           submitMyValues={false}
@@ -71,4 +71,4 @@ const TestFeature = ({ setFeatureData }) => {
   );
 };
 
-export default TestFeature;
+export default TwoDeapFeature;

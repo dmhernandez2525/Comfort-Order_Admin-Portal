@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 
-import "./TestForm.scss";
+import "./TwoDeapFeatureForm.scss";
 
-const TestForm = ({ handleFormAddValues, submitMyValues }) => {
+const TwoDeapFeatureForm = ({ handleFormAddValues, submitMyValues }) => {
   const [valueX, setValueX] = useState("");
   const [valueY, setValueY] = useState("");
   const [valueZ, setValueZ] = useState("");
@@ -45,4 +45,4 @@ const TestForm = ({ handleFormAddValues, submitMyValues }) => {
   );
 };
 
-export default TestForm;
+export default TwoDeapFeatureForm;
