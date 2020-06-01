@@ -4,9 +4,9 @@ import { withRouter } from "react-router-dom";
 import { Templates, Select, Input } from "@comfort-order/dry";
 import classnames from "classnames";
 
-import Mutations from "../../graphql/mutations";
+import Mutations from "../../../graphql/mutations";
 
-import MakeFeature from "../MakeFeature";
+import MakeFeature from "../../MakeFeature";
 // import Pricing from "../../Features/CreateFeatures/MakePriceing";
 // import About from "../../Features/CreateFeatures/MakeAbout";
 // import Hours from "../../Features/CreateFeatures/MakeHours";
