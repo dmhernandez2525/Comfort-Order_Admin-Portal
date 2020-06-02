@@ -6,7 +6,8 @@ import Mutations from "../../../graphql/mutations";
 
 import Pricing from "../../MakeFeatureHoc";
 // import Pricing from "../../Features/CreateFeatures/MakePriceing";
-import About from "../../Features/CreateFeatures/MakeAbout";
+import About from "../../MakeFeatureHoc";
+// import About from "../../Features/CreateFeatures/MakeAbout";
 import Hours from "../../Features/CreateFeatures/MakeHours";
 import ImageCarousel from "../../MakeFeatureHoc";
 // import ImageCarousel from "../../Features/CreateFeatures/MakeImageCarousel";

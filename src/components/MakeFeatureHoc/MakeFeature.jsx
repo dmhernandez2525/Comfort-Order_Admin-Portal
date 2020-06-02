@@ -6,6 +6,7 @@ import MakeTeam from "../Features/MakeTeam";
 import MakePricing from "../Features/MakePricing";
 import MakeSpotlightGallery from "../Features/MakeSpotlightGallery";
 import MakeImageCarousel from "../Features/MakeImageCarousel";
+import MakeAbout from "../Features/MakeAbout";
 
 const { CREATE_FEATURE } = Mutations;
 
@@ -27,7 +28,7 @@ const MakeFeature = ({ handleFeatureSubmit, feature, returnType }) => {
           Team: MakeTeam,
           SpotlightGallery: MakeSpotlightGallery,
           Pricing: MakePricing,
-          // About
+          About: MakeAbout,
           // Hours
           ImageCarousel: MakeImageCarousel,
           // Menu
