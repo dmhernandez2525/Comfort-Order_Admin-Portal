@@ -11,8 +11,6 @@ const OneDeapFeature = ({ setFeatureData }) => {
     setFeatureData({ valueX, valueY, valueZ });
   };
 
-  useEffect(handleSubmit, [submitMyValues]);
-
   return (
     <div>
       <div className="test-feature-form__header">FORM Name</div>
