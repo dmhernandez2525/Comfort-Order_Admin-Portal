@@ -69,7 +69,6 @@ const MakeTeam = ({ setFeatureData }) => {
           socialLinks: socialLinks,
         };
       });
-      debugger;
       setShouldSubmit(false);
       setFeatureData(allMembers);
       //  you can no return all of the data with from hear using

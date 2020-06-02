@@ -28,23 +28,31 @@ const MakePricing = ({ setFeatureData }) => {
   };
 
   const handleSetSubmitValues = async () => {
-    let testClone = forms.map((formCom) => {
-      let testprops = Object.assign({}, formCom.props);
-
+    let testClone = forms.map((formCom, i) => {
+      let testprops = Object.assign({}, formCom.props.children.props);
       testprops.submitMyValues = true;
-      return React.cloneElement(formCom, testprops);
+      return (
+        <AccordionSingle
+          id={formCom.props.id}
+          key={`Price Number${i + 1}`}
+          text={formCom.props.text}
+        >
+          {React.cloneElement(formCom.props.children, testprops)}
+        </AccordionSingle>
+      );
     });
-    debugger;
     await setForms(testClone);
     await setShouldSubmit(true);
   };
 
   const handleSubmit = () => {
     if (shouldSubmit) {
-      let test = valuesAllFormValues;
-      debugger;
+      const returnSlideObject = {};
+      valuesAllFormValues.forEach((slideObj, index) => {
+        returnSlideObject[`price${index}`] = slideObj;
+      });
       setShouldSubmit(false);
-      setFeatureData();
+      setFeatureData(returnSlideObject);
       //  you can no return all of the data with from hear using
       //  the valuesAllFormValues peace of state
     } else {
