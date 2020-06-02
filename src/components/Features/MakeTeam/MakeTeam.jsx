@@ -16,7 +16,11 @@ const MakeTeam = ({ setFeatureData }) => {
   const handleFormAdd = async () => {
     await setForms(
       forms.concat(
-        <AccordionSingle text={`Employee Number ${forms.length + 1}`}>
+        <AccordionSingle
+          id={`AccordionSingle-MakeTeamForm${forms.length + 1}`}
+          key={`MakeTeamForm${forms.length + 1}`}
+          text={`Employee Number ${forms.length + 1}`}
+        >
           <MakeTeamForm
             key={forms.length}
             handleFormAddValues={handleFormAddValues}
@@ -28,11 +32,18 @@ const MakeTeam = ({ setFeatureData }) => {
   };
 
   const handleSetSubmitValues = async () => {
-    let testClone = forms.map((formCom) => {
-      let testprops = Object.assign({}, formCom.props);
-
+    let testClone = forms.map((formCom, i) => {
+      let testprops = Object.assign({}, formCom.props.children.props);
       testprops.submitMyValues = true;
-      return React.cloneElement(formCom, testprops);
+      return (
+        <AccordionSingle
+          id={formCom.props.id}
+          key={`MakeTeamForm${i + 1}`}
+          text={formCom.props.text}
+        >
+          {React.cloneElement(formCom.props.children, testprops)}
+        </AccordionSingle>
+      );
     });
     await setForms(testClone);
     await setShouldSubmit(true);
@@ -58,6 +69,7 @@ const MakeTeam = ({ setFeatureData }) => {
           socialLinks: socialLinks,
         };
       });
+      debugger;
       setShouldSubmit(false);
       setFeatureData(allMembers);
       //  you can no return all of the data with from hear using

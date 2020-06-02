@@ -34,6 +34,7 @@ const MakePricing = ({ setFeatureData }) => {
       testprops.submitMyValues = true;
       return React.cloneElement(formCom, testprops);
     });
+    debugger;
     await setForms(testClone);
     await setShouldSubmit(true);
   };
@@ -41,6 +42,7 @@ const MakePricing = ({ setFeatureData }) => {
   const handleSubmit = () => {
     if (shouldSubmit) {
       let test = valuesAllFormValues;
+      debugger;
       setShouldSubmit(false);
       setFeatureData();
       //  you can no return all of the data with from hear using

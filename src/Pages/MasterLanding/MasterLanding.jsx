@@ -7,7 +7,6 @@ import AllBusinessUsers from "../../components/MasterAccount/AllBusinessUsers/Al
 // import CreateBusiness from "../../components/CreateBusiness";
 import CreateBusiness from "../../components/MasterAccount/CreateBusiness";
 import MasterRegister from "../../components/MasterAccount/MasterRegister";
-import MakeSpotlightGallery from "../../components/MakeSpotlightGallery";
 
 import DomainName from "../../components/DomainName";
 
@@ -86,9 +85,7 @@ const MasterLanding = () => {
           "master-landing__nav-options": true,
           "master-landing__nav-options-active": active === "Test",
         })}
-      >
-        <MakeSpotlightGallery />
-      </div>
+      ></div>
     </div>
   );
 };
