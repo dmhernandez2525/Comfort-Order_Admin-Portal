@@ -8,7 +8,8 @@ import Pricing from "../../MakeFeatureHoc";
 // import Pricing from "../../Features/CreateFeatures/MakePriceing";
 import About from "../../MakeFeatureHoc";
 // import About from "../../Features/CreateFeatures/MakeAbout";
-import Hours from "../../Features/CreateFeatures/MakeHours";
+import Hours from "../../MakeFeatureHoc";
+// import Hours from "../../Features/CreateFeatures/MakeHours";
 import ImageCarousel from "../../MakeFeatureHoc";
 // import ImageCarousel from "../../Features/CreateFeatures/MakeImageCarousel";
 import SpotlightGallery from "../../MakeFeatureHoc";
@@ -285,7 +286,7 @@ class CreateBusiness extends Component {
       messageSite = (
         <div className="siteLink">
           <a
-            href={`http://localhost:3000/#/site/${this.state.message}`}
+            href={`http://localhost:3001/#/site/${this.state.message}`}
             target="_blank"
           >
             Visit Your new Site

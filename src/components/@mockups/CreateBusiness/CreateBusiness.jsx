@@ -54,7 +54,7 @@ const CreateBusiness = () => {
   if (message !== "") {
     messageSite = (
       <div className="siteLink">
-        <a href={`http://localhost:3000/#/site/${message}`} target="_blank">
+        <a href={`http://localhost:3001/#/site/${message}`} target="_blank">
           Visit Your new Site
         </a>
       </div>
