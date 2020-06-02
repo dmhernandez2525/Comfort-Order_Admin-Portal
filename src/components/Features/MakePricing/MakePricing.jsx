@@ -41,13 +41,11 @@ const MakePricing = ({ setFeatureData }) => {
   const handleSubmit = () => {
     if (shouldSubmit) {
       let test = valuesAllFormValues;
-      debugger;
       setShouldSubmit(false);
       setFeatureData();
       //  you can no return all of the data with from hear using
       //  the valuesAllFormValues peace of state
     } else {
-      debugger;
       handleSetSubmitValues();
     }
   };

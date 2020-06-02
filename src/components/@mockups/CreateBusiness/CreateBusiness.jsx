@@ -74,9 +74,7 @@ const CreateBusiness = () => {
     setmessage({ message: data.makeBusiness._id });
   };
 
-  const handleFeatureSubmit = (feature, data) => {
-    debugger;
-  };
+  const handleFeatureSubmit = (feature, data) => {};
 
   const CreateFeature = async (type) => {
     await setallFeatures(

@@ -21,7 +21,6 @@ const MakePricingForm = ({ handleFormAddValues, submitMyValues }) => {
   const handleSubmit = () => {
     if (submitMyValues) {
       const allValues = { price, name, details: valuesAllFormValues };
-      debugger;
       const submitValues = async () => {
         await handleFormAddValues(allValues);
       };
@@ -54,8 +53,6 @@ const MakePricingForm = ({ handleFormAddValues, submitMyValues }) => {
   };
 
   const handleSetSubmitValues = async () => {
-    debugger;
-
     let testClone = forms.map((formCom) => {
       let testprops = Object.assign({}, formCom.props);
 
@@ -74,7 +71,6 @@ const MakePricingForm = ({ handleFormAddValues, submitMyValues }) => {
       // after the first time you should not call agein
       setShouldSubmit(false);
     } else {
-      debugger;
       handleSetSubmitValues();
     }
   };
