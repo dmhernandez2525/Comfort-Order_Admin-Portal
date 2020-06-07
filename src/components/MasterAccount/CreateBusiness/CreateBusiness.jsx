@@ -262,11 +262,11 @@ class CreateBusiness extends Component {
           )}
         >
           <option defaultValue>{`Feature ${indexForFeature + 1}`} </option>
+          <option value="UnBuilt">UnBuilt</option>
           <option value="About">About</option>
           <option value="ImageCarousel">ImageCarousel</option>
           <option value="SpotlightGallery">SpotlightGallery</option>
           <option value="Team">Team</option>
-          <option value="UnBuilt">UnBuilt</option>
           <option value="Pricing">Pricing</option>
           <option value="Menu">Menu</option>
           <option value="Hours">Hours</option>

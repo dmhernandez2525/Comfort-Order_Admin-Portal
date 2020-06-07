@@ -74,7 +74,7 @@ const UnBuilt = ({ setFeatureData, setFeatureName }) => {
           />
         </div>
         <div className="unbuilt__input-wrapper">
-          <div>Demo Data</div>
+          <div>{`${componentName} Demo Data`}</div>
           <textarea
             value={allFeatures[componentName]}
             // value={JSON.stringify(allFeatures[componentName], "  ", 4)}
