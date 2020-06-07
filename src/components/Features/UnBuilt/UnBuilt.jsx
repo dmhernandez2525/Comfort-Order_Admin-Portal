@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { allFeatures, Select } from "@comfort-order/dry";
+import { allFeatures, Select, FileUpload } from "@comfort-order/dry";
 
 import "./UnBuilt.scss";
 
@@ -7,11 +7,27 @@ const UnBuilt = ({ setFeatureData, setFeatureName }) => {
   const [componentName, setComponentName] = useState("");
   const [allFeatureNames, setAllFeatureNames] = useState("");
   const [componentJsonData, setComponentJsonData] = useState("");
+  const [images, setImages] = useState([]);
+
+  const handleImageAdd = (imageUrl) => {
+    setImages((prevValue) =>
+      prevValue.concat(
+        <div
+          key={`ImageUrlKey${images.length}`}
+          className="unbuilt__image-url-input-wrapper"
+        >
+          <input
+            className="unbuilt__image-url-input"
+            readOnly={true}
+            value={imageUrl}
+            type="text"
+          />
+        </div>
+      )
+    );
+  };
 
   const handleDone = () => {
-    let asdf = allFeatures[componentName];
-    debugger;
-
     try {
       JSON.parse(componentJsonData);
       setFeatureData(JSON.parse(componentJsonData));
@@ -30,6 +46,15 @@ const UnBuilt = ({ setFeatureData, setFeatureName }) => {
   useEffect(allFeatureNamesObject, []);
   return (
     <div className="unbuilt">
+      <FileUpload
+        className=""
+        label="Images:"
+        setImageUrl={handleImageAdd}
+        hasSubmitInput={false}
+      />
+
+      <div>{images}</div>
+
       <Select
         onClick={(value) => console.log(value)}
         onChange={(value) => setComponentName(value)}
