@@ -14,6 +14,7 @@ import ImageCarousel from "../../MakeFeatureHoc";
 // import ImageCarousel from "../../Features/CreateFeatures/MakeImageCarousel";
 import SpotlightGallery from "../../MakeFeatureHoc";
 // import SpotlightGallery from "../../Features/CreateFeatures/MakeSpotlightGallery";
+import UnBuilt from "../../MakeFeatureHoc";
 import Team from "../../MakeFeatureHoc";
 // import Team from "../../Features/CreateFeatures/MakeTeam";
 import Menu from "../../Features/CreateFeatures/MakeMenu";
@@ -92,6 +93,13 @@ class CreateBusiness extends Component {
       Team: (
         <Team
           returnType={"Team"}
+          handleFeatureSubmit={(a, b) => this.handleFeatureSubmit(a, b)}
+          feature={this.state.allFeatures.length}
+        />
+      ),
+      UnBuilt: (
+        <UnBuilt
+          returnType={"UnBuilt"}
           handleFeatureSubmit={(a, b) => this.handleFeatureSubmit(a, b)}
           feature={this.state.allFeatures.length}
         />
@@ -206,6 +214,14 @@ class CreateBusiness extends Component {
           feature={indexForFeature}
         />
       ),
+      UnBuilt: (
+        <UnBuilt
+          key={`Feature${indexForFeature}UnBuilt`}
+          returnType={"UnBuilt"}
+          handleFeatureSubmit={(a, b) => this.handleFeatureSubmit(a, b)}
+          feature={indexForFeature}
+        />
+      ),
       Menu: (
         <Menu
           key={`Feature${indexForFeature}Menu`}
@@ -250,6 +266,7 @@ class CreateBusiness extends Component {
           <option value="ImageCarousel">ImageCarousel</option>
           <option value="SpotlightGallery">SpotlightGallery</option>
           <option value="Team">Team</option>
+          <option value="UnBuilt">UnBuilt</option>
           <option value="Pricing">Pricing</option>
           <option value="Menu">Menu</option>
           <option value="Hours">Hours</option>

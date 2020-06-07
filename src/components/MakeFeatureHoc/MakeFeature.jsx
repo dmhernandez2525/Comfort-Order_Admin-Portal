@@ -8,11 +8,13 @@ import MakeSpotlightGallery from "../Features/MakeSpotlightGallery";
 import MakeImageCarousel from "../Features/MakeImageCarousel";
 import MakeAbout from "../Features/MakeAbout";
 import MakeHours from "../Features/MakeHours";
+import UnBuilt from "../Features/UnBuilt";
 
 const { CREATE_FEATURE } = Mutations;
 
 const MakeFeature = ({ handleFeatureSubmit, feature, returnType }) => {
   const [featureData, setFeatureData] = useState("");
+  const [featureName, setFeatureName] = useState(returnType);
   return (
     <Mutation
       mutation={CREATE_FEATURE}
@@ -32,17 +34,22 @@ const MakeFeature = ({ handleFeatureSubmit, feature, returnType }) => {
           About: MakeAbout,
           Hours: MakeHours,
           ImageCarousel: MakeImageCarousel,
+          UnBuilt: UnBuilt,
         };
         const ComponentType = Components[returnType];
+
         return (
           <div className="">
-            <ComponentType setFeatureData={setFeatureData} />
+            <ComponentType
+              setFeatureData={setFeatureData}
+              setFeatureName={setFeatureName}
+            />
             <button
               onClick={() =>
                 CreateFeature({
                   variables: {
                     cssName: "1",
-                    name: returnType,
+                    name: featureName,
                     data: JSON.stringify(featureData),
                     order: "1",
                   },
