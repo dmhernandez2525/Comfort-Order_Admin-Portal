@@ -1,5 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { allFeatures, Select, FileUpload } from "@comfort-order/dry";
+import {
+  allFeatures,
+  Select,
+  FileUpload,
+  AccordionSingle,
+} from "@comfort-order/dry";
+import * as DRY from "@comfort-order/dry";
 
 import "./UnBuilt.scss";
 
@@ -43,9 +49,27 @@ const UnBuilt = ({ setFeatureData, setFeatureName }) => {
     setAllFeatureNames(returnObject);
   };
 
+  let DryComponent = "";
+  if (componentName !== "") {
+    const DryCom = DRY[componentName];
+    let data;
+    try {
+      JSON.parse(componentJsonData);
+      data = JSON.parse(componentJsonData);
+    } catch (error) {
+      data = "";
+    }
+    try {
+      DryComponent = <DryCom data={data} />;
+    } catch (error) {
+      DryComponent = <DryCom />;
+    }
+  }
+
   useEffect(allFeatureNamesObject, []);
   return (
     <div className="unbuilt">
+      <AccordionSingle text="Demo Feature">{DryComponent}</AccordionSingle>
       <FileUpload
         className=""
         label="Images:"
