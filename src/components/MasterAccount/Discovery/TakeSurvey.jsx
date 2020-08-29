@@ -4,10 +4,10 @@ const TakeSurvey = ({ survey, setFinishSurvey, setFinishedSurveyValues }) => {
   const [answers, setAnswers] = useState({});
 
   const handleSubmit = () => {
-    debugger;
     setFinishedSurveyValues(answers);
     setFinishSurvey(true);
   };
+
   const displayAllQuestions = () => {
     return survey.map((question) => {
       return (

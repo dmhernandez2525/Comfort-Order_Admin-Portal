@@ -1,19 +1,33 @@
+// Step 1
 // start off with industry
+
+// Step 2
 // Narrow down all posable questions to ask
+
+// Step 3
 // make a list of all questions
+
+// Step 4
 // Ai / by hand
 // generate a survey that has all of the
 // questions as well as dynamic paths based upon the answers
+
+// Step 5
 // the output of the survey will generate a
 // custom miro starting point with mostly
-//   filed in felids as well as a object
-//   with dev solutions to be used to generate a site
+// filed in felids as well as a object
+// with dev solutions to be used to generate a site
 
 // Demo for what BusinessCanvas Url comes back allQuestions
 let Url = {
   questions: { problemsFromQ: { problem1: { description: "", solution: "" } } },
 };
 
+//  Mock Data
+// TODO need to add more data
+// TODO need to map out the structure
+// TODO need to put this on the api
+// TODO need to make an api call for the data
 const industries = {
   "Natural Resources and Mining": {
     problems: {
@@ -149,64 +163,27 @@ const industries = {
   },
 };
 
+// Helpers
+const generateMiro = (input) => {
+  return {};
+};
+
+const generateDev = (input) => {
+  return {};
+};
+
 export const generateQuestionPath = (industry) => {
   let questions = industries[industry].standardQuestions;
   return { questions: Object.keys(questions), questionData: questions };
-
-  // let filteredQ = new Set(Object.keys(questions));
-  // return filteredQ;
-
-  // OLD
-  let allQuestions = Object.keys(questions).map((question) => {
-    let dic = questions[question].descriptions;
-    return dic;
-  });
-  // let filteredQ = new Set(allQuestions);
 };
 
 export const generateSurvey = (filteredQuestions) => {
   // ToDo: make a survey more dynamic
   return filteredQuestions.questions;
-  // return generateSurvey(filteredQuestions);
-};
-
-const generateMiro = (input) => {
-  return {};
-};
-const generateDev = (input) => {
-  return {};
 };
 
 export const generatePreDiscoveryResources = (finishedSurveyValues) => {
   let miro = generateMiro(finishedSurveyValues);
   let dev = generateDev(finishedSurveyValues);
-
   return { miro, dev };
 };
-
-// TODO add this after flow is made
-
-// const generateUrl = (a) => {
-//   debugger;
-//   return a;
-// };
-// const sendEmail = (a) => {
-//   debugger;
-//   return a;
-// };
-// const sendSurvey = (email) => {
-//   let url = generateUrl();
-//   let res = sendEmail(email, url);
-//   return res.promise;
-// };
-
-// export  const takeSurvey = async (questions, email) => {
-//   return await generateSurvey(questions, email);
-// };
-
-// let restaurantX = generateQuestionPath("restaurant");
-// let email = "";
-// let Survey = generateSurvey(restaurantX, email);
-// let finishedSurvey = generatePreDiscoveryResources(finishedSurveyValues)
-// const miroOutput = finishedSurvey.miro;
-// const devOutput = finishedSurvey.dev;

@@ -1,9 +1,14 @@
+// External Packages
 import React, { useState } from "react";
 import { Select } from "@comfort-order/dry";
 
+// Local Components
 import TakeSurvey from "./TakeSurvey";
 
-import { industries } from "./industries";
+// Local Mock Data
+import { mockApiCallForIndustries } from "./industries";
+
+// Local Utils
 import {
   generateQuestionPath,
   generateSurvey,
@@ -11,36 +16,53 @@ import {
 } from "./utils";
 
 const Discovery = () => {
-  const [primeIndustry, setPrimeIndustry] = useState(false);
+  const [primaryIndustry, setPrimaryIndustry] = useState(false);
   const [subIndustry, setSubIndustry] = useState(false);
   const [displaySurvey, setDisplaySurvey] = useState(false);
   const [finishSurvey, setFinishSurvey] = useState(false);
   const [finishedSurveyValues, setFinishedSurveyValues] = useState("");
 
-  let test = industries;
-  let test2 = test.industries.map((obj) => {
+  // TODO This needs to be updated to make a api call to get this data
+  let allIndustries = mockApiCallForIndustries;
+
+  let allIndustryPrimaryNames = allIndustries.industries.map((obj) => {
     return obj.industry.industryName;
   });
 
+  // Make a list of all the Primary industry names
   let children = {};
+  allIndustryPrimaryNames.forEach(
+    (industry) => (children[industry] = industry)
+  );
+
   let subChildren = {};
-
-  test2.forEach((industry) => (children[industry] = industry));
-  let displaySubIndustry = () => {
-    let test3 = test.industries.filter((obj) => {
-      return obj.industry.industryName === primeIndustry;
-    });
-    return test3;
-  };
-
   let subIndustrySelect;
   let survey;
 
-  if (primeIndustry) {
-    let te = displaySubIndustry();
-    te[0].subIndustries.forEach((obj) => {
+  // Make a list of all the sub industry names
+  let parseSubIndustry = () => {
+    // go through the mock api data and grab the
+    // sub industry names for the user input primary industry name
+
+    // TODO The api data needs to be refactored so that to
+    // can just index ito by user input primary industry name
+    // EX. allIndustries.industries[primaryIndustry]
+
+    return allIndustries.industries.filter((obj) => {
+      return obj.industry.industryName === primaryIndustry;
+    });
+  };
+
+  if (primaryIndustry) {
+    let subIndustries = parseSubIndustry();
+
+    // TODO This needs to be cleaned up
+    // get the sub industries for the by user input primary industry name
+    subIndustries[0].subIndustries.forEach((obj) => {
       subChildren[obj.industryName] = obj.industryName;
     });
+
+    // TODO refactor this to be a handle callback function
     subIndustrySelect = (
       <div>
         <span>Enter Sub Industry</span>
@@ -54,7 +76,9 @@ const Discovery = () => {
     );
   }
 
-  if (primeIndustry && subIndustry) {
+  // TODO refactor this to be a handle callback function
+  if (primaryIndustry && subIndustry) {
+    // TODO update this to use the actual user inputs
     let questions = generateQuestionPath(
       "Natural Resources and Mining",
       subIndustry
@@ -64,18 +88,21 @@ const Discovery = () => {
   }
 
   if (finishSurvey) {
+    //  TODO this is as far as i got... Kep going
+
     let finishedSurvey = generatePreDiscoveryResources(finishedSurveyValues);
     const miroOutput = finishedSurvey.miro;
     const devOutput = finishedSurvey.dev;
-    debugger;
   }
+
+  // TODO Refactor this... Way to cluttered and over complicated
   return (
     <div>
       {!displaySurvey && (
         <>
           <span>Enter Primary Industry</span>
           <Select
-            onChange={setPrimeIndustry}
+            onChange={setPrimaryIndustry}
             handleBlur={() => console.log("fixed")}
             onClick={() => console.log("fixed")}
             children={children}
@@ -84,7 +111,7 @@ const Discovery = () => {
       )}
 
       {subIndustrySelect && !displaySurvey && subIndustrySelect}
-      {primeIndustry && subIndustry && !displaySurvey && (
+      {primaryIndustry && subIndustry && !displaySurvey && (
         <div>
           <button onClick={() => setDisplaySurvey(true)}>Take Survey </button>
         </div>
