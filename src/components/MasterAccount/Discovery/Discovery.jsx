@@ -1,13 +1,21 @@
 import React, { useState } from "react";
-
 import { Select } from "@comfort-order/dry";
 
+import TakeSurvey from "./TakeSurvey";
+
 import { industries } from "./industries";
-import { generateQuestionPath } from "./utils";
+import {
+  generateQuestionPath,
+  generateSurvey,
+  generatePreDiscoveryResources,
+} from "./utils";
 
 const Discovery = () => {
   const [primeIndustry, setPrimeIndustry] = useState(false);
   const [subIndustry, setSubIndustry] = useState(false);
+  const [displaySurvey, setDisplaySurvey] = useState(false);
+  const [finishSurvey, setFinishSurvey] = useState(false);
+  const [finishedSurveyValues, setFinishedSurveyValues] = useState("");
 
   let test = industries;
   let test2 = test.industries.map((obj) => {
@@ -26,6 +34,7 @@ const Discovery = () => {
   };
 
   let subIndustrySelect;
+  let survey;
 
   if (primeIndustry) {
     let te = displaySubIndustry();
@@ -46,19 +55,48 @@ const Discovery = () => {
   }
 
   if (primeIndustry && subIndustry) {
-    generateQuestionPath("Natural Resources and Mining", subIndustry);
+    let questions = generateQuestionPath(
+      "Natural Resources and Mining",
+      subIndustry
+    );
+
+    survey = generateSurvey(questions);
+  }
+
+  if (finishSurvey) {
+    let finishedSurvey = generatePreDiscoveryResources(finishedSurveyValues);
+    const miroOutput = finishedSurvey.miro;
+    const devOutput = finishedSurvey.dev;
     debugger;
   }
   return (
     <div>
-      <span>Enter Primary Industry</span>
-      <Select
-        onChange={setPrimeIndustry}
-        handleBlur={() => console.log("fixed")}
-        onClick={() => console.log("fixed")}
-        children={children}
-      />
-      {subIndustrySelect && subIndustrySelect}
+      {!displaySurvey && (
+        <>
+          <span>Enter Primary Industry</span>
+          <Select
+            onChange={setPrimeIndustry}
+            handleBlur={() => console.log("fixed")}
+            onClick={() => console.log("fixed")}
+            children={children}
+          />
+        </>
+      )}
+
+      {subIndustrySelect && !displaySurvey && subIndustrySelect}
+      {primeIndustry && subIndustry && !displaySurvey && (
+        <div>
+          <button onClick={() => setDisplaySurvey(true)}>Take Survey </button>
+        </div>
+      )}
+
+      {displaySurvey && (
+        <TakeSurvey
+          survey={survey}
+          setFinishSurvey={setFinishSurvey}
+          setFinishedSurveyValues={setFinishedSurveyValues}
+        />
+      )}
     </div>
   );
 };
