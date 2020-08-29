@@ -9,6 +9,7 @@ import CreateBusiness from "../../components/MasterAccount/CreateBusiness";
 import MasterRegister from "../../components/MasterAccount/MasterRegister";
 
 import DomainName from "../../components/DomainName";
+import Discovery from "../../components/MasterAccount/Discovery";
 
 import "./MasterLanding.scss";
 
@@ -20,6 +21,7 @@ const MasterLanding = () => {
     "AllBusinessUsers",
     "MakeUser",
     "DomainName",
+    "Discovery",
     "Test",
   ];
   const displayNavButtons = navOptions.map((navOption) => {
@@ -86,6 +88,16 @@ const MasterLanding = () => {
           "master-landing__nav-options-active": active === "Test",
         })}
       ></div>
+
+      <div
+        className={classnames({
+          "master-landing__nav-options": true,
+          "master-landing__nav-options-active": active === "Discovery",
+        })}
+      >
+        <h1 className="main-all-sites">Discovery</h1>
+        <Discovery />
+      </div>
     </div>
   );
 };

@@ -29,6 +29,8 @@ class CreateBusiness extends Component {
       name: "Demo Site name",
       url: "Demo Site url",
       phoneNumber: "Demo Site phoneNumber",
+      hero:
+        "https://comfort-order-dev.s3.us-east-2.amazonaws.com/stock-blue-textitiles.jpg",
       address: "Demo Site address",
       slogan: "Demo Site slogan",
       template: "",
@@ -358,6 +360,8 @@ class CreateBusiness extends Component {
                       url: this.state.url,
                       phoneNumber: this.state.phoneNumber,
                       address: this.state.address,
+                      hero:
+                        "https://comfort-order-dev.s3.us-east-2.amazonaws.com/stock-blue-textitiles.jpg",
                       slogan: this.state.slogan,
                       template: this.state.template,
                       userId: this.state.userId,

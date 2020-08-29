@@ -35,6 +35,7 @@ export default {
     mutation CreateBusiness(
       $name: String!
       $url: String!
+      $hero: String!
       $phoneNumber: String!
       $address: String!
       $slogan: String!
@@ -45,6 +46,7 @@ export default {
       makeBusiness(
         name: $name
         url: $url
+        hero: $hero
         phoneNumber: $phoneNumber
         address: $address
         slogan: $slogan
