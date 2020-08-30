@@ -93,6 +93,7 @@ const Discovery = () => {
     let finishedSurvey = generatePreDiscoveryResources(finishedSurveyValues);
     const miroOutput = finishedSurvey.miro;
     const devOutput = finishedSurvey.dev;
+    debugger;
   }
 
   // TODO Refactor this... Way to cluttered and over complicated

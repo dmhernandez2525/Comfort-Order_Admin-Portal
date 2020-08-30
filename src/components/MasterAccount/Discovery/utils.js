@@ -183,6 +183,7 @@ export const generateSurvey = (filteredQuestions) => {
 };
 
 export const generatePreDiscoveryResources = (finishedSurveyValues) => {
+  // TODO THIS IS THE NEXT STEP
   let miro = generateMiro(finishedSurveyValues);
   let dev = generateDev(finishedSurveyValues);
   return { miro, dev };

@@ -11,7 +11,7 @@ const TakeSurvey = ({ survey, setFinishSurvey, setFinishedSurveyValues }) => {
   const displayAllQuestions = () => {
     return survey.map((question) => {
       return (
-        <div>
+        <div key={`Take Survey question ${question}`}>
           <label htmlFor="">{question}</label>
           <input
             onChange={(e) => {
