@@ -30,7 +30,7 @@ const MasterLanding = () => {
 
   return (
     <div>
-      {displayNavButtons}
+      <div className="master-landing__button-wrapper">{displayNavButtons}</div>
 
       <div
         className={classnames({

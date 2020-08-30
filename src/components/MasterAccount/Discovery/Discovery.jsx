@@ -15,6 +15,8 @@ import {
   generatePreDiscoveryResources,
 } from "./utils";
 
+import "./Discovery.scss";
+
 const Discovery = () => {
   const [primaryIndustry, setPrimaryIndustry] = useState(false);
   const [subIndustry, setSubIndustry] = useState(false);
@@ -64,7 +66,7 @@ const Discovery = () => {
 
     // TODO refactor this to be a handle callback function
     subIndustrySelect = (
-      <div>
+      <div className="discovery__primary-wrapper">
         <span>Enter Sub Industry</span>
         <Select
           onChange={setSubIndustry}
@@ -98,9 +100,9 @@ const Discovery = () => {
 
   // TODO Refactor this... Way to cluttered and over complicated
   return (
-    <div>
+    <div className="discovery">
       {!displaySurvey && (
-        <>
+        <div className="discovery__primary-wrapper">
           <span>Enter Primary Industry</span>
           <Select
             onChange={setPrimaryIndustry}
@@ -108,13 +110,18 @@ const Discovery = () => {
             onClick={() => console.log("fixed")}
             children={children}
           />
-        </>
+        </div>
       )}
 
       {subIndustrySelect && !displaySurvey && subIndustrySelect}
       {primaryIndustry && subIndustry && !displaySurvey && (
-        <div>
-          <button onClick={() => setDisplaySurvey(true)}>Take Survey </button>
+        <div className=" discovery__button-wrapper">
+          <button
+            className="discovery__button"
+            onClick={() => setDisplaySurvey(true)}
+          >
+            Take Survey{" "}
+          </button>
         </div>
       )}
 

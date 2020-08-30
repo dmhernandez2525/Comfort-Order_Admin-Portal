@@ -136,7 +136,7 @@ const industries = {
         problem1: { description: "", solution: "" },
       },
 
-      "What’s the process for actually purchasing the product once you decide on it? Are there legal or procurement reviews?": {
+      "What’s the process for actually purchasing the product once you decide on it?": {
         problem1: { description: "", solution: "" },
       },
 
