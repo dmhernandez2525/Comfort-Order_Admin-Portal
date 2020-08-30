@@ -1,5 +1,5 @@
-import React, { useState, useEffect, Component } from "react";
-import { FileUpload, Input } from "@comfort-order/dry";
+import React, { useState, useEffect } from "react";
+import { Input } from "@comfort-order/dry";
 
 import MakePricingDetails from "./MakePricingDetails";
 
@@ -68,7 +68,7 @@ const MakePricingForm = ({ handleFormAddValues, submitMyValues }) => {
       //  you can no return all of the data with from hear using
       //  the valuesAllFormValues peace of state
 
-      // after the first time you should not call agein
+      // after the first time you should not call again
       setShouldSubmit(false);
     } else {
       handleSetSubmitValues();

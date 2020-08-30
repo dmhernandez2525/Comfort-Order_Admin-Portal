@@ -19,9 +19,9 @@
 // with dev solutions to be used to generate a site
 
 // Demo for what BusinessCanvas Url comes back allQuestions
-let Url = {
-  questions: { problemsFromQ: { problem1: { description: "", solution: "" } } },
-};
+// let Url = {
+//   questions: { problemsFromQ: { problem1: { description: "", solution: "" } } },
+// };
 
 //  Mock Data
 // TODO need to add more data

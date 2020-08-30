@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import { Mutation } from "react-apollo";
 import { withRouter } from "react-router-dom";
-import { Templates, AccordionSingle, Select } from "@comfort-order/dry";
+import { Templates, AccordionSingle } from "@comfort-order/dry";
 import Mutations from "../../../graphql/mutations";
 
 import Pricing from "../../MakeFeatureHoc";

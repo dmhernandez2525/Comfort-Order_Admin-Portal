@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Component } from "react";
+import React, { useState, useEffect } from "react";
 import { FileUpload, Input } from "@comfort-order/dry";
 
 import MakeTeamSocialLinks from "./MakeTeamSocialLinks";

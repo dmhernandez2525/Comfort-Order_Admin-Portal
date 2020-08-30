@@ -1,5 +1,5 @@
 import React from "react";
-import { HashRouter, Switch, Route } from "react-router-dom";
+import { HashRouter, Switch } from "react-router-dom";
 import Login from "./Login";
 
 import MasterLanding from "../Pages/MasterLanding";
