@@ -5,6 +5,7 @@ import classnames from "classnames";
 import AllBusiness from "../../components/MasterAccount/AllBusiness/AllBusiness";
 import AllBusinessUsers from "../../components/MasterAccount/AllBusinessUsers/AllBusinessUsers";
 // import CreateBusiness from "../../components/CreateBusiness";
+import CreateSurvey from "../../components/@mockups/CreateSurvey";
 import CreateBusiness from "../../components/MasterAccount/CreateBusiness";
 import MasterRegister from "../../components/MasterAccount/MasterRegister";
 
@@ -22,6 +23,7 @@ const MasterLanding = () => {
     "MakeUser",
     "DomainName",
     "Discovery",
+    "Survey",
     "Test",
   ];
   const displayNavButtons = navOptions.map((navOption) => {
@@ -97,6 +99,16 @@ const MasterLanding = () => {
       >
         <h1 className="main-all-sites">Discovery</h1>
         <Discovery />
+      </div>
+      <div
+        className={classnames({
+          "master-landing__nav-options": true,
+          "master-landing__nav-options-active": active === "Survey",
+        })}
+      >
+        <h1 className="main-all-sites">Survey</h1>
+        {/* TODO This is temporary  */}
+        <CreateSurvey />
       </div>
     </div>
   );
