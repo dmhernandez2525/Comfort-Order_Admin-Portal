@@ -10,16 +10,16 @@ import "./CreateSurvey.scss";
 const { CREATE_SURVEY } = Mutations;
 
 const CreateSurvey = () => {
-  const [url, seturl] = useState("Demo Site url");
-  const [userId, setuserId] = useState("5dee13bb4613a10017103002");
+  const [url, setUrl] = useState("url");
+  const [email, setEmail] = useState("Enter Email");
 
   const businessInputTypes = {
-    url: seturl,
-    userId: setuserId,
+    url: setUrl,
+    email: setEmail,
   };
   const businessStateTypes = {
     url: url,
-    userId: userId,
+    email: email,
   };
 
   const updateCache = (client, { data }) => {
@@ -47,6 +47,7 @@ const CreateSurvey = () => {
       mutation={CREATE_SURVEY}
       update={(cache, data) => updateCache(cache, data)}
       onCompleted={(cache, data) => {
+        setUrl(`http://localhost:3000/#/Discovery${cache.makeSurvey._id}`);
         debugger;
       }}
     >
@@ -65,7 +66,7 @@ const CreateSurvey = () => {
                 makeSurvey({
                   variables: {
                     url: url,
-                    data: userId,
+                    data: email,
                   },
                 })
               }
