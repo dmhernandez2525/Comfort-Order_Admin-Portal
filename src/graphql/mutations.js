@@ -80,4 +80,13 @@ export default {
       }
     }
   `,
+  CREATE_SURVEY: gql`
+    mutation CreateSurvey($url: String!, $data: String!) {
+      makeSurvey(url: $url, data: $data) {
+        _id
+        data
+        url
+      }
+    }
+  `,
 };

@@ -23,6 +23,14 @@ export default {
       }
     }
   `,
+  FETCH_SURVEY: gql`
+    query FetchSurvey($id: ID!) {
+      survey(_id: $id) {
+        data
+        url
+      }
+    }
+  `,
   FETCH_All_BUSINESS: gql`
     query FetchAllBusiness {
       businesses {
@@ -49,6 +57,16 @@ export default {
         _id
         email
         name
+      }
+    }
+  `,
+
+  FETCH_All_SURVEYS: gql`
+    query FetchAllSurveys {
+      surveys {
+        _id
+        data
+        url
       }
     }
   `,
