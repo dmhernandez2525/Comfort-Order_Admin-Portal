@@ -1,4 +1,7 @@
 # Docker
+- task: npmAuthenticate@0
+  inputs:
+    workingFile: './'
 # Build a Docker image 
 # https://docs.microsoft.com/azure/devops/pipelines/languages/docker
 
