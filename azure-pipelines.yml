@@ -24,6 +24,8 @@ stages:
       inputs:
         command: 'install'
         workingDir: './'
+        customRegistry: 'useFeed'
+        customFeed: '06a3da94-4004-46b4-bb5e-5f474794eda5'
     - task: Docker@2
       displayName: Build an image
       inputs:
