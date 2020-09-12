@@ -1,4 +1,5 @@
 # Docker
+
 # Build a Docker image 
 # https://docs.microsoft.com/azure/devops/pipelines/languages/docker
 
@@ -27,3 +28,11 @@ stages:
         dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
         tags: |
           $(tag)
+    - task: ECRPushImage@1
+      inputs:
+        awsCredentials: 'co-test'
+        regionName: 'us-east-2'
+        imageSource: 'imagename'
+        sourceImageName: 'test-co-2'
+        repositoryName: 'test-co-2'
+        autoCreateRepository: true
