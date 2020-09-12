@@ -28,11 +28,10 @@ stages:
         dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
         tags: |
           $(tag)
-    - task: ECRPushImage@1
+    - task: S3Upload@1
       inputs:
         awsCredentials: 'co-test'
         regionName: 'us-east-2'
-        imageSource: 'imagename'
-        sourceImageName: 'test-co-2'
-        repositoryName: 'test-co-2'
-        autoCreateRepository: true
+        bucketName: 'test-co-2'
+        globExpressions: '**'
+        createBucket: true
