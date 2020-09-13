@@ -1,0 +1,37 @@
+# Docker
+# Build a Docker image 
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
+trigger:
+- master
+
+resources:
+- repo: self
+
+variables:
+  tag: '$(Build.BuildId)'
+
+stages:
+- stage: Build
+  displayName: Build image
+  jobs:  
+  - job: Build
+    displayName: Build
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: Docker@2
+      displayName: Build an image
+      inputs:
+        command: build
+        dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+        tags: |
+          $(tag)
+    - task: S3Upload@1
+      inputs:
+        awsCredentials: 'co-test'
+        regionName: 'us-east-2'
+        bucketName: 'elasticbeanstalk-us-east-2-410131379305'
+        sourceFolder: 'co-admin'
+        globExpressions: '**'
+        createBucket: true
