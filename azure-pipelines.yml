@@ -28,6 +28,14 @@ stages:
         dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
         tags: |
           $(tag)
+    # - task: BeanstalkDeployApplication@1
+    #   inputs:
+    #     awsCredentials: 'co-test'
+    #     regionName: 'us-east-2'
+    #     applicationName: 'co-admin'
+    #     environmentName: 'CoAdmin-env'
+    #     applicationType: 's3'
+    #     deploymentBundleBucket: 'elasticbeanstalk-us-east-2-410131379305'
     - task: BeanstalkDeployApplication@1
       inputs:
         awsCredentials: 'co-test'
@@ -36,10 +44,4 @@ stages:
         environmentName: 'CoAdmin-env'
         applicationType: 's3'
         deploymentBundleBucket: 'elasticbeanstalk-us-east-2-410131379305'
-    # - task: S3Upload@1
-    #   inputs:
-    #     awsCredentials: 'co-test'
-    #     regionName: 'us-east-2'
-    #     bucketName: 'test-co-2'
-    #     globExpressions: '**'
-    #     createBucket: true
+        deploymentBundleKey: '/'
